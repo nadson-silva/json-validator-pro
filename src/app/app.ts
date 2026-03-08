@@ -46,7 +46,7 @@ export class App {
   protected schemaCopied = signal(false);
   protected jsonCopied = signal(false);
   protected isEnglish = signal(false);
-  protected isDarkMode = signal(false);
+  protected isDarkMode = signal(true);
 
   protected translations = {
     pt: {
