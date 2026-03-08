@@ -15,4 +15,7 @@ body {
   background: #f5f7fa;
   color: #1a1a2e;
   line-height: 1.6;
+  transition:
+    background 0.3s,
+    color 0.3s;
 }

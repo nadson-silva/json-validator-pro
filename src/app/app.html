@@ -1,6 +1,9 @@
-<main class="container">
+<main class="container" [class.dark-mode]="isDarkMode()">
   <header>
-    <div class="lang-toggle">
+    <div class="header-buttons">
+      <button class="lang-btn" (click)="toggleDarkMode()">
+        {{ isDarkMode() ? '☀️' : '🌙' }}
+      </button>
       <button class="lang-btn" (click)="toggleLanguage()">
         {{ isEnglish() ? '🇧🇷 PT' : '🇺🇸 EN' }}
       </button>

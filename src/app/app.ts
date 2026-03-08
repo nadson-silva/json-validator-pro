@@ -46,6 +46,7 @@ export class App {
   protected schemaCopied = signal(false);
   protected jsonCopied = signal(false);
   protected isEnglish = signal(false);
+  protected isDarkMode = signal(false);
 
   protected translations = {
     pt: {
@@ -106,6 +107,10 @@ export class App {
 
   toggleLanguage(): void {
     this.isEnglish.set(!this.isEnglish());
+  }
+
+  toggleDarkMode(): void {
+    this.isDarkMode.set(!this.isDarkMode());
   }
 
   private friendlyErrors: Record<string, { pt: string; en: string }> = {
