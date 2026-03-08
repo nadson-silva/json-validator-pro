@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
-import * as JSON5 from 'json5';
+import JSON5 from 'json5';
 
 interface KeyDetail {
   key: string;
