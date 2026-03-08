@@ -48,6 +48,7 @@ export class App {
   protected jsonCopied = signal(false);
   protected isEnglish = signal(false);
   protected isDarkMode = signal(true);
+  protected fixFailed = signal(false);
 
   protected translations = {
     pt: {
@@ -76,6 +77,7 @@ export class App {
       copied: 'Copiado!',
       minify: 'Compactar',
       fix: 'Corrigir',
+      fixFailed: 'Impossível Corrigir!',
       upload: 'Abrir Arquivo',
       download: 'Baixar JSON',
     },
@@ -105,6 +107,7 @@ export class App {
       copied: 'Copied!',
       minify: 'Compact',
       fix: 'Fix JSON',
+      fixFailed: 'Could not fix!',
       upload: 'Open File',
       download: 'Download JSON',
     },
@@ -435,8 +438,11 @@ export class App {
       const parsed = JSON5.parse(input);
       this.jsonInput.set(JSON.stringify(parsed, null, 2));
       this.validateJson();
+      this.fixFailed.set(false);
     } catch (e) {
       this.validateJson();
+      this.fixFailed.set(true);
+      setTimeout(() => this.fixFailed.set(false), 3000);
     }
   }
 

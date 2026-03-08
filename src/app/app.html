@@ -43,7 +43,9 @@
         <div class="btn-group">
           <button class="btn btn-secondary" (click)="formatJson()">{{ t('format') }}</button>
           <button class="btn btn-secondary" (click)="minifyJson()">{{ t('minify') }}</button>
-          <button class="btn btn-secondary" (click)="fixJson()">{{ t('fix') }}</button>
+          <button class="btn btn-secondary" [class.btn-error]="fixFailed()" (click)="fixJson()">
+            {{ fixFailed() ? t('fixFailed') : t('fix') }}
+          </button>
         </div>
       </div>
       <div class="side-actions">

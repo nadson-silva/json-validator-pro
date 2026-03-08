@@ -162,6 +162,17 @@ header {
   }
 }
 
+.btn-error {
+  background: #dc3545 !important;
+  color: white !important;
+  border-color: #dc3545 !important;
+
+  &:hover {
+    background: #c82333 !important;
+    transform: translateY(-1px);
+  }
+}
+
 .btn-outline {
   background: transparent;
   color: #4361ee;
