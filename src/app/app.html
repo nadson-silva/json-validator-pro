@@ -31,7 +31,7 @@
       }
     </div>
 
-    <div class="actions">
+    <div class="actions-container">
       <input
         type="file"
         #fileInput
@@ -39,15 +39,21 @@
         accept=".json,application/json,.txt"
         style="display: none"
       />
-      <button class="btn btn-primary" (click)="validateJson()">{{ t('validate') }}</button>
-      <button class="btn btn-secondary" (click)="formatJson()">{{ t('format') }}</button>
-      <button class="btn btn-secondary" (click)="minifyJson()">{{ t('minify') }}</button>
-      <button class="btn btn-secondary" (click)="fixJson()">{{ t('fix') }}</button>
-      <button class="btn btn-outline" (click)="fileInput.click()">{{ t('upload') }}</button>
-      <button class="btn btn-outline" (click)="toggleSchema()">
-        {{ showSchema() ? t('hideSchema') : t('showSchema') }}
-      </button>
-      <button class="btn btn-clear" (click)="clearInput()">{{ t('clear') }}</button>
+      <div class="main-actions">
+        <button class="btn btn-primary" (click)="validateJson()">{{ t('validate') }}</button>
+        <div class="btn-group">
+          <button class="btn btn-secondary" (click)="formatJson()">{{ t('format') }}</button>
+          <button class="btn btn-secondary" (click)="minifyJson()">{{ t('minify') }}</button>
+          <button class="btn btn-secondary" (click)="fixJson()">{{ t('fix') }}</button>
+        </div>
+      </div>
+      <div class="side-actions">
+        <button class="btn btn-outline" (click)="fileInput.click()">{{ t('upload') }}</button>
+        <button class="btn btn-outline" (click)="toggleSchema()">
+          {{ showSchema() ? t('hideSchema') : t('showSchema') }}
+        </button>
+        <button class="btn btn-clear" (click)="clearInput()">{{ t('clear') }}</button>
+      </div>
     </div>
   </section>
 
