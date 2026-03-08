@@ -111,6 +111,11 @@ export class App {
 
   toggleDarkMode(): void {
     this.isDarkMode.set(!this.isDarkMode());
+    if (this.isDarkMode()) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
   }
 
   private friendlyErrors: Record<string, { pt: string; en: string }> = {

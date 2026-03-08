@@ -1,4 +1,4 @@
-<main class="container" [class.dark-mode]="isDarkMode()">
+<main class="container">
   <header>
     <div class="header-buttons">
       <button class="lang-btn" (click)="toggleDarkMode()">
@@ -17,8 +17,7 @@
       <textarea
         class="json-input"
         [ngModel]="jsonInput()"
-        (ngModelChange)="jsonInput.set($event)"
-        (input)="validateJson()"
+        (ngModelChange)="jsonInput.set($event); validateJson()"
         [placeholder]="t('placeholder')"
         spellcheck="false"
       ></textarea>
@@ -144,13 +143,15 @@
             </div>
           }
 
-          @if (showSchema() && jsonSchema()) {
+          @if (jsonSchema()) {
             <div class="schema-section" [class.visible]="showSchema()">
-              <h3>{{ t('schema') }}</h3>
-              <pre class="schema-code">{{ jsonSchema() | json }}</pre>
-              <button class="copy-btn" [class.copied]="schemaCopied()" (click)="copySchema()">
-                {{ schemaCopied() ? t('copied') : t('copySchema') }}
-              </button>
+              <div class="schema-content">
+                <h3>{{ t('schema') }}</h3>
+                <pre class="schema-code">{{ jsonSchema() | json }}</pre>
+                <button class="copy-btn" [class.copied]="schemaCopied()" (click)="copySchema()">
+                  {{ schemaCopied() ? t('copied') : t('copySchema') }}
+                </button>
+              </div>
             </div>
           }
         }
