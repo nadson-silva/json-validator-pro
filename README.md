@@ -1,59 +1,76 @@
-# JsonVerifyPro
+# 🛠️ JSON Verify Pro
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+A powerful, fast, and feature-rich JSON validator and formatting tool built with Angular.
+It goes beyond simple parsing by offering advanced features like automatic schema generation, tolerant JSON fixing, detailed node analysis, and much more.
 
-## Development server
+## ✨ Features
 
-To start a local development server, run:
+- **✅ Real-time Validation:** Validates JSON as you type with detailed, user-friendly error messages that explain exactly _what_ went wrong.
+- **🪄 Auto-Fixer (`json5`):** Tired of invalid JSON? One click to fix trailing commas, unquoted keys, single quotes, and remove comments.
+- **🧹 Format & Compact:** Prettify or minify your JSON data with a single click.
+- **📊 Deep Analysis:** Analyzes JSON structure in real-time. Calculates size in bytes, item counts, data types, and lets you drill down into nested objects and arrays.
+- **📂 File Operations:** Upload local `.json` or `.txt` files directly into the editor and download the processed output back to your machine.
+- **🧩 Schema Generation:** Automatically infers and generates a valid JSON Schema based on the data you provide.
+- **🌓 Dark Mode:** Beautiful, high-contrast dark mode enabled by default for eye comfort (with a light mode option).
+- **🌐 Bilingual:** Full interface support for English and Portuguese (PT-BR).
+- **📋 Clipboard Support:** Quickly copy the JSON or the inferred Schema with 1 click.
+
+## 🚀 Tech Stack
+
+- **Framework:** Angular 19+ (Signal-based components)
+- **Styling:** SCSS
+- **JSON Parsing:** Native `JSON` + `json5` (for relaxed parsing and fixing)
+- **Testing:** Vitest
+
+## 💻 Getting Started
+
+### Prerequisites
+
+You need [Node.js](https://nodejs.org/) installed on your machine.
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/your-username/json-verify-pro.git
+   cd json-verify-pro
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm start
+   ```
+
+4. Open your browser and navigate to `http://localhost:4200/`.
+
+## 🧪 Testing
+
+The project includes an automated test suite verifying core capabilities, especially the `fixJson` auto-fixer.
+
+To run the unit tests via Vitest:
 
 ```bash
-ng serve
+npm test
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🏗️ Building for Production
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+To generate an optimized production build:
 
 ```bash
-ng generate component component-name
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The compiled files will be located in the `dist/json-verify-pro/` directory, ready to be deployed to any static host (Vercel, Netlify, GitHub Pages, etc.).
 
-```bash
-ng generate --help
-```
+## 📜 License
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+This project is licensed under the MIT License.
