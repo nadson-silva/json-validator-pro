@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
+import * as JSON5 from 'json5';
 
 interface KeyDetail {
   key: string;
@@ -73,6 +74,10 @@ export class App {
       copyJson: 'Copiar JSON',
       copySchema: 'Copiar Schema',
       copied: 'Copiado!',
+      minify: 'Minificar',
+      fix: 'Corrigir',
+      upload: 'Abrir Arquivo',
+      download: 'Baixar JSON',
     },
     en: {
       title: 'JSON Validator',
@@ -98,6 +103,10 @@ export class App {
       copyJson: 'Copy JSON',
       copySchema: 'Copy Schema',
       copied: 'Copied!',
+      minify: 'Minify',
+      fix: 'Fix JSON',
+      upload: 'Open File',
+      download: 'Download JSON',
     },
   };
 
@@ -409,6 +418,53 @@ export class App {
       this.jsonInput.set(JSON.stringify(parsed, null, 2));
       this.validateJson();
     } catch {}
+  }
+
+  minifyJson(): void {
+    try {
+      const parsed = JSON.parse(this.jsonInput());
+      this.jsonInput.set(JSON.stringify(parsed));
+      this.validateJson();
+    } catch {}
+  }
+
+  fixJson(): void {
+    try {
+      const input = this.jsonInput();
+      if (!input.trim()) return;
+      const parsed = JSON5.parse(input);
+      this.jsonInput.set(JSON.stringify(parsed, null, 2));
+      this.validateJson();
+    } catch (e) {
+      this.validateJson();
+    }
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const result = e.target?.result as string;
+        this.jsonInput.set(result);
+        this.validateJson();
+      };
+      reader.readAsText(file);
+      input.value = '';
+    }
+  }
+
+  downloadJson(): void {
+    if (this.isValid() !== true) return;
+    const data = this.jsonInput();
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'data.json';
+    a.click();
+    window.URL.revokeObjectURL(url);
   }
 
   toggleSchema(): void {

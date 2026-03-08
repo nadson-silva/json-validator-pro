@@ -22,15 +22,28 @@
         spellcheck="false"
       ></textarea>
       @if (jsonInput() && isValid() === true) {
-        <button class="copy-btn" [class.copied]="jsonCopied()" (click)="copyJson()">
-          {{ jsonCopied() ? t('copied') : t('copyJson') }}
-        </button>
+        <div class="floating-actions">
+          <button class="copy-btn" (click)="downloadJson()">{{ t('download') }}</button>
+          <button class="copy-btn" [class.copied]="jsonCopied()" (click)="copyJson()">
+            {{ jsonCopied() ? t('copied') : t('copyJson') }}
+          </button>
+        </div>
       }
     </div>
 
     <div class="actions">
+      <input
+        type="file"
+        #fileInput
+        (change)="onFileSelected($event)"
+        accept=".json,application/json,.txt"
+        style="display: none"
+      />
       <button class="btn btn-primary" (click)="validateJson()">{{ t('validate') }}</button>
       <button class="btn btn-secondary" (click)="formatJson()">{{ t('format') }}</button>
+      <button class="btn btn-secondary" (click)="minifyJson()">{{ t('minify') }}</button>
+      <button class="btn btn-secondary" (click)="fixJson()">{{ t('fix') }}</button>
+      <button class="btn btn-outline" (click)="fileInput.click()">{{ t('upload') }}</button>
       <button class="btn btn-outline" (click)="toggleSchema()">
         {{ showSchema() ? t('hideSchema') : t('showSchema') }}
       </button>
